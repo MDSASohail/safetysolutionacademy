@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diploma in Fire & Industrial Safety — MD. Nadeem Azam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #1a6b2e;
+      --gold:    #c8a84b;
+      --cream:   #f9f6ef;
+      --dark:    #1a1a1a;
+      --shadow:  0 8px 40px rgba(0,0,0,0.18);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(26,107,46,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 90%, rgba(200,168,75,0.10) 0%, transparent 55%);
+      font-family: 'Lato', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 48px 16px 64px;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    header .label {
+      display: inline-block;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+      border: 1.5px solid var(--gold);
+      padding: 5px 18px;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    header h1 span {
+      color: var(--green);
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #666;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Decorative rule ─────────────────────────── */
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      animation: fadeDown 0.8s 0.1s ease both;
+    }
+    .rule::before, .rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      max-width: 220px;
+    }
+    .rule .diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ── PDF Viewer card ─────────────────────────── */
+    .card {
+      width: 100%;
+      max-width: 860px;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: riseUp 0.8s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+      border-top: 4px solid var(--green);
+    }
+
+    .card-top-bar {
+      background: var(--green);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-top-bar span {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      display: inline-block;
+    }
+    .card-top-bar .bar-title {
+      margin-left: auto;
+      margin-right: auto;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .pdf-wrapper {
+      width: 100%;
+      /* 1:√2 ratio for A4 */
+      aspect-ratio: 1 / 1.414;
+      position: relative;
+      background: #e8e8e8;
+    }
+
+    .pdf-wrapper embed,
+    .pdf-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Fallback message shown only when embed fails */
+    .pdf-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 16px;
+      padding: 32px;
+      text-align: center;
+    }
+    .pdf-fallback svg {
+      width: 56px; opacity: 0.4;
+    }
+    .pdf-fallback p {
+      font-size: 0.92rem;
+      color: #555;
+    }
+    .pdf-fallback a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+    }
+
+    /* ── Footer metadata ─────────────────────────── */
+    .meta {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 860px;
+      animation: fadeDown 0.7s 0.5s ease both;
+    }
+
+    .meta-item {
+      background: #fff;
+      border-left: 3px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 2px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .meta-item .key {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 4px;
+    }
+    .meta-item .val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* ── Download button ─────────────────────────── */
+    .actions {
+      margin-top: 28px;
+      animation: fadeDown 0.7s 0.6s ease both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 13px 32px;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(26,107,46,0.25);
+    }
+    .btn:hover {
+      background: #145523;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,107,46,0.32);
+    }
+    .btn svg { width: 18px; }
+
+    /* ── Animations ──────────────────────────────── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ── Responsive ──────────────────────────────── */
+    @media (max-width: 480px) {
+      body { padding: 28px 10px 48px; }
+      header h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="label">Official Certificate</div>
+    <h1>Diploma in Fire &amp; <span>Industrial Safety</span></h1>
+    <p>Issued by Safety Solution Academy &nbsp;·&nbsp; August 2025</p>
+  </header>
+
+  <div class="rule"><div class="diamond"></div></div>
+
+  <div class="card">
+    <div class="card-top-bar">
+      <span></span><span></span><span></span>
+      <div class="bar-title">Certificate Document</div>
+    </div>
+
+    <div class="pdf-wrapper">
+      <!-- Primary: <embed> works in Chrome, Edge, Firefox desktop -->
+      <embed
+        src="Diploma.pdf"
+        type="application/pdf"
+        title="Diploma in Fire and Industrial Safety Certificate"
+        onerror="this.style.display='none'; document.getElementById('fallback').style.display='flex';"
+      />
+
+      <!-- Fallback shown on mobile or if embed fails -->
+      <div id="fallback" class="pdf-fallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <p>PDF preview is not supported on this browser.<br/>
+           Please <a href="1779447499202_DIPLOMA_IN_FIRE___INDUSTRIAL_SAFETY_-_SSA_-_Certificate.pdf" target="_blank">open the certificate</a> directly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metadata strip -->
+  <div class="meta">
+    <div class="meta-item">
+      <div class="key">Candidate Name</div>
+      <div class="val">Md. Nadeem Azam</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Father / Guardian</div>
+      <div class="val">Md. Shakeel Ahmad</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Registration No.</div>
+      <div class="val">SSA1754</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Roll No.</div>
+      <div class="val">DFIS1210936</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Course</div>
+      <div class="val">DFIS</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Grade Awarded</div>
+      <div class="val">A &nbsp;(70%–84%)</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Period</div>
+      <div class="val">Jun 2024 – Jul 2025</div>
+    </div>
+    <div class="meta-item">
+      <div class="key">Date of Issue</div>
+      <div class="val">28 August 2025</div>
+    </div>
+  </div>
+
+  <!-- Download -->
+  <div class="actions">
+    <a href="Diploma.pdf"
+       download="Nadeem_Azam_DFIS_Certificate.pdf"
+       class="btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Download Certificate
+    </a>
+  </div>
+
+</body>
+</html>
